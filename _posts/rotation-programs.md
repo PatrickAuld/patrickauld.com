@@ -1,5 +1,8 @@
 ---
 title: "Rotation Programs"
+seoTitle: "How to Run an Engineering Team Rotation Program"
+description: "Set up short team rotations that help engineers learn new skills and build empathy, with ground rules, clear expectations, and a closeout plan."
+coverImage: "/publications/rotation-programs/figure-1.jpg"
 subtitle: "The surprisingly simple way to build empathy by thinking like an intern"
 date: "2023-11-07"
 sourceUrl: "https://patrickauld.substack.com/p/rotation-programs"
@@ -22,7 +25,7 @@ The benefits go beyond the individual. Everyone involved gets exposure to new id
 **Company culture**: Rotational programs allow people to experience different parts of the company and learn about its values, customers, and needs. Promoting sharing reinforced the cross-pollination of ideas and transparency.
 
 <figure>
-  <img src="/publications/rotation-programs/figure-1.jpg" alt="" width="1516" height="1021" loading="lazy">
+  <img src="/publications/rotation-programs/figure-1.jpg" alt="Arrows trace people moving among four teams, with some teams sending or receiving more people than others." width="1516" height="1021" loading="lazy">
   <figcaption>Movements don’t have to be equal. Only agreed on.</figcaption>
 </figure>
 

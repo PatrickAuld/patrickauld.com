@@ -1,5 +1,7 @@
 ---
 title: "xAI Cursor: Death Knell"
+seoTitle: "What xAI’s Acquisition Option Means for Cursor"
+description: "Why xAI’s option to buy Cursor could threaten its access to competing AI models and the model choice that makes the editor valuable."
 date: "2026-04-30"
 sourceUrl: "https://patrickauld.substack.com/p/xai-cursor-death-knell"
 author:

@@ -1,5 +1,7 @@
 ---
 title: "Shadow Leave: How to Hand off Work"
+seoTitle: "Shadow Leave: How to Hand Off Work Before Time Off"
+description: "Try a practice handoff before a sabbatical or parental leave. Step back while you can still help and find gaps in coverage before you go."
 subtitle: "Delegate like you mean it"
 date: "2024-11-21"
 sourceUrl: "https://patrickauld.substack.com/p/shadow-leave-how-to-hand-off-work"

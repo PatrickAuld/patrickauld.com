@@ -1,5 +1,8 @@
 ---
 title: "Plan projects, not dependencies"
+seoTitle: "How to Reduce Dependencies Between Teams"
+description: "Recognize when team boundaries create unnecessary dependencies, plan projects around customer needs, and identify the dependencies worth keeping."
+coverImage: "/publications/plan-projects-not-dependencies/figure-1.jpg"
 subtitle: "How to know when teams don't map to customer needs anymore"
 date: "2024-02-21"
 sourceUrl: "https://patrickauld.substack.com/p/plan-projects-not-dependencies"
@@ -12,7 +15,7 @@ Dependencies are like running a race where other people decide the route as you 
 We’re talking about dependencies between teams. If you need someone else, somewhere else, to do something so you can do your job, you depend on them. If they don’t move, you can’t move. There are good reasons to add dependencies: safety, security, quality, and consistency. None of those words invoke a feeling of speed, but maintaining speed is the most critical factor in a company \[1\].
 
 <figure>
-  <img src="/publications/plan-projects-not-dependencies/figure-1.jpg" alt="A simple diagram with three colored rectangles linked by lines to a central stick figure, representing networked interactions or dependencies." width="2361" height="1035" loading="lazy">
+  <img src="/publications/plan-projects-not-dependencies/figure-1.jpg" alt="A red project path winds through several groups of teams instead of following a straight line." width="2361" height="1035" loading="lazy">
   <figcaption>You’re hoping the red line is actually linear.</figcaption>
 </figure>
 

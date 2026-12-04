@@ -1,5 +1,8 @@
 ---
 title: "Tradeoffs of API Paradigms"
+seoTitle: "GraphQL vs. REST vs. RPC: API Design Tradeoffs"
+description: "Compare GraphQL, REST, and RPC by where each puts complexity, how clients and servers share work, and when each API approach makes sense."
+coverImage: "/publications/tradeoffs-of-api-paradigms/figure-1.jpg"
 subtitle: "On GraphQL, REST, and RPC"
 date: "2021-05-28"
 sourceUrl: "https://patrickauld.substack.com/p/tradeoffs-of-api-paradigms"
@@ -8,7 +11,7 @@ author:
 ---
 
 <figure>
-  <img src="/publications/tradeoffs-of-api-paradigms/figure-1.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/tradeoffs-of-api-paradigms/figure-1.jpg" alt="A cartoon client and server push a block labeled Work toward each other." width="2386" height="1491" loading="lazy">
   <figcaption>Maybe my calling isn’t in cartooning after all.</figcaption>
 </figure>
 
@@ -19,7 +22,7 @@ There are three main types of APIs available today; [REST](<https://en.wikipedia
 The three options differ in how they balance simplicity, flexibility, and precision. These three attributes can move from the client to the service side, depending on each. Understanding who your consumers are and their needs will help you decide on which paradigm best suits them.
 
 <figure>
-  <img src="/publications/tradeoffs-of-api-paradigms/figure-2.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/tradeoffs-of-api-paradigms/figure-2.jpg" alt="A REST client makes separate requests to three server endpoints." width="2386" height="1491" loading="lazy">
   <figcaption>It's called REST because the server gets to take lots of them.</figcaption>
 </figure>
 
@@ -36,7 +39,7 @@ The work of combining the many simple endpoints into something the consumer want
 The best part of REST? Your consumer already understands it. There is a near-zero learning curve. You can hire developers with experience in building them. It works with all languages and technology stacks; server and client. Consumers may even have tooling around [OpenAPI](<https://www.openapis.org/>) already. After a few service endpoints, people can make anything they want using it. Plus, No C-Level is going to ask for justification for using it. The barrier to entry is fantastic all around. If you don't yet know what your consumers want to build using your API, REST is a great option.
 
 <figure>
-  <img src="/publications/tradeoffs-of-api-paradigms/figure-3.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/tradeoffs-of-api-paradigms/figure-3.jpg" alt="A GraphQL client makes one request, and the server pulls in data from multiple sources." width="2386" height="1491" loading="lazy">
   <figcaption>"Graph" was included in the name by a Ph.D. student that wanted more people to read their dissertation.</figcaption>
 </figure>
 
@@ -65,7 +68,7 @@ The primary use case for GraphQL is reading data. Updates are [tacked on](<https
 Since GraphQL is still a young technology with most of its value seen in web frontends, many third parties and customer integration teams aren’t asking for it. When the consumers are coworkers, and you can Slack the person who just added a query killing things, it’s much easier to plan for new use cases and find solutions to problems. The experience in web development is a giant leap forward with GraphQL. Honestly, they need it, too; it has been a tough ten years for them. Since fewer requests are required, there are performance implications that *improve* as you expand globally, and clients are further from where ever your backend is hosted. The [Subscription](<https://spec.graphql.org/June2018/#sec-Subscription>) functionality opens the door for some fun possibilities that are difficult with the other two API architectures.
 
 <figure>
-  <img src="/publications/tradeoffs-of-api-paradigms/figure-4.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/tradeoffs-of-api-paradigms/figure-4.jpg" alt="An RPC client calls one server procedure and receives its result." width="2386" height="1491" loading="lazy">
   <figcaption>This diagram assumes the server can do anything close to what the client needs it to do.</figcaption>
 </figure>
 

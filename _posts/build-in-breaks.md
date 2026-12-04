@@ -1,5 +1,7 @@
 ---
 title: "Build in Breaks"
+seoTitle: "How to Build Breaks Into Back-to-Back Meetings"
+description: "Schedule meetings to start five minutes later to give people a break between back-to-back calls and keep discussion focused."
 subtitle: "Loose five minutes and work better"
 date: "2023-06-07"
 sourceUrl: "https://patrickauld.substack.com/p/build-in-breaks"

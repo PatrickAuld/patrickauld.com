@@ -39,3 +39,8 @@ export function getAllPosts(fields: string[] = []) {
     .map((slug) => getPostBySlug(slug, fields))
   return posts
 }
+
+export function getPublications(fields: string[]) {
+  return getAllPosts([...fields, 'publication', 'sourceUrl', 'date'])
+    .filter(({ publication, sourceUrl, date }) => date && (publication || sourceUrl))
+}

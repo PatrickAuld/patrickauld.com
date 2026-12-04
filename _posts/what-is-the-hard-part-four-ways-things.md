@@ -1,5 +1,8 @@
 ---
 title: "What is the Hard Part? Four ways things can be complex"
+seoTitle: "Four Types of Complexity in Software Projects"
+description: "Separate technical complexity from domain complexity to identify the hard part of a software project and decide where your team should focus."
+coverImage: "/publications/what-is-the-hard-part-four-ways-things/figure-1.jpg"
 subtitle: "One is a dragon"
 date: "2021-11-12"
 sourceUrl: "https://patrickauld.substack.com/p/what-is-the-hard-part-four-ways-things"
@@ -18,7 +21,7 @@ The screen overflows with errors and ideas that don’t line up. It’s the wron
 There are four types of business problems. All can mint hugely successful companies (I’ll give examples). Knowing which of the four you want to be a part of lets you narrow in on the kind of work you want to do. And maybe save you a lot of pain.
 
 <figure>
-  <img src="/publications/what-is-the-hard-part-four-ways-things/figure-1.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/what-is-the-hard-part-four-ways-things/figure-1.jpg" alt="A matrix puts engineering-led work high in technical complexity, product-led work high in domain complexity, weekend projects low in both, and a dragon high in both." width="2386" height="1491" loading="lazy">
   <figcaption>Most assume the dragon is the most difficult place to be. But remember how many weekend projects you failed to get anywhere.</figcaption>
 </figure>
 
@@ -51,7 +54,7 @@ Twitter started as a single Ruby on Rails process and made it surprisingly far o
 There is almost no completion in the microblogging space because Twitter has a network effect moat. There are into to programming courses where you build a simple version of Twitter as an exercise! It’s not hard to create something here. It’s hard to give people a reason to use it.
 
 <figure>
-  <img src="/publications/what-is-the-hard-part-four-ways-things/figure-2.jpg" alt="" width="2386" height="1491" loading="lazy">
+  <img src="/publications/what-is-the-hard-part-four-ways-things/figure-2.jpg" alt="On the complexity matrix, Google is high in technical complexity, Flexport high in domain complexity, Stripe high in both, and Twitter low in both. Arrows show how each might move." width="2386" height="1491" loading="lazy">
   <figcaption>I’ve only worked for one of these so 3/4’s of this graph is made up. Oh, and it’s Stripe, Flexport, Twitter, and Google if you read it like a ⏰.</figcaption>
 </figure>
 
