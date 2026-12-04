@@ -4,14 +4,18 @@ import Layout from './layout'
 import PostHeader from './post-header'
 import markdownStyles from './markdown-styles.module.css'
 
-export default function ArticleLayout({ title, children }: { title: string; children: ReactNode }) {
+export default function ArticleLayout({
+  title,
+  children,
+  as: Content = 'article',
+}: { title: string; children: ReactNode; as?: 'article' | 'div' }) {
   return (
     <Layout>
       <Container>
-        <article className="mx-auto w-full max-w-2xl min-w-0">
+        <Content className="mx-auto w-full max-w-2xl min-w-0">
           <PostHeader title={title} />
           <div className={markdownStyles.markdown}>{children}</div>
-        </article>
+        </Content>
       </Container>
     </Layout>
   )
