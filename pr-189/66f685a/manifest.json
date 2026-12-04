@@ -1,0 +1,42 @@
+[
+  {
+    "route": "/build-in-breaks",
+    "file": "build-in-breaks.png",
+    "status": 200
+  },
+  {
+    "route": "/plan-projects-not-dependencies",
+    "file": "plan-projects-not-dependencies.png",
+    "status": 200
+  },
+  {
+    "route": "/rotation-programs",
+    "file": "rotation-programs.png",
+    "status": 200
+  },
+  {
+    "route": "/shadow-leave-how-to-hand-off-work",
+    "file": "shadow-leave-how-to-hand-off-work.png",
+    "status": 200
+  },
+  {
+    "route": "/tradeoffs-of-api-paradigms",
+    "file": "tradeoffs-of-api-paradigms.png",
+    "status": 200
+  },
+  {
+    "route": "/what-is-the-hard-part-four-ways-things",
+    "file": "what-is-the-hard-part-four-ways-things.png",
+    "status": 200
+  },
+  {
+    "route": "/xai-cursor-death-knell",
+    "file": "xai-cursor-death-knell.png",
+    "status": 200
+  },
+  {
+    "route": "/README",
+    "file": "README.png",
+    "status": 200
+  }
+]
