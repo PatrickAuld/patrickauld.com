@@ -1,25 +1,230 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the old site background colors across Tailwind upgrades.
-   Light: white
-   Dark: olive-900 (#1D2A10)
-*/
-html {
-  color-scheme: light;
+@font-face {
+  font-family: Display;
+  src: url('/fraunces-latin-600-italic.woff2') format('woff2');
+  font-display: swap;
 }
-
-html.dark {
+body,
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark {
   color-scheme: dark;
 }
-
-html,
-body {
-  background: #ffffff;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 42rem;
+  margin: 0 auto 42px;
+  border-bottom: 1px solid;
+  padding-bottom: 14px;
+  font: 14px monospace;
 }
-
-html.dark,
-html.dark body {
-  background: #1D2A10;
+.byline a:first-child {
+  margin-right: auto;
+}
+.byline a:hover,
+.home a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal main > .container h1:first-child {
+  color: var(--ink);
+}
+.contact {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  font-size: 15px;
+}
+.home h2 {
+  text-wrap: balance;
+}
+.home time {
+  white-space: nowrap;
+}
+.home p a,
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root {
+  --paper: #f9f2df;
+  --ink: #302219;
+  --red: #ad291b;
+}
+.dark {
+  --paper: #241c18;
+  --ink: #fff1d9;
+  --red: #ff9076;
+}
+.home,
+.byline {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.home {
+  width: min(88%, 1180px);
+  margin: auto;
+}
+.author,
+.title,
+.mast nav,
+.rubric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.author {
+  border-bottom: 1px solid;
+  padding: 20px 0;
+  gap: 16px;
+}
+.author img {
+  width: 46px;
+  border-radius: 50%;
+  filter: sepia(0.7);
+}
+.author h1 {
+  margin-right: auto;
+  font:
+    bold 23px Georgia,
+    serif;
+}
+.author p {
+  font-size: 17px;
+  font-style: italic;
+}
+.title {
+  container-type: inline-size;
+  color: var(--red);
+  padding: 1.5% 0;
+}
+.title span {
+  font:
+    17cqw/1.2 Display,
+    Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+  padding-bottom: 2%;
+}
+.title svg {
+  width: 20%;
+  flex: none;
+}
+.mast nav {
+  border-top: 3px double;
+  border-bottom: 1px solid;
+  font:
+    bold clamp(15px, 1.65vw, 24px) Georgia,
+    serif;
+  padding: 15px 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  margin-top: 42px;
+}
+.home section {
+  padding-right: 6%;
+}
+.home aside {
+  padding-left: 12%;
+  border-left: 1px solid;
+}
+.rubric,
+.story time,
+.home cite,
+.home aside a {
+  font: 13px/1.4 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rubric {
+  color: var(--red);
+  font-weight: bold;
+  border-bottom: 1px solid;
+  padding-bottom: 10px;
+}
+.story {
+  display: block;
+  padding: 22px 0;
+  border-bottom: 1px solid;
+}
+.story h2,
+.journal .byline + * h1:first-child {
+  font:
+    clamp(28px, 3vw, 44px)/1.06 Display,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+.story:first-of-type h2,
+.journal .byline + * h1:first-child {
+  font-size: clamp(44px, 5.6vw, 80px);
+  margin-bottom: 20px;
+}
+.home .story:hover {
+  text-decoration: none;
+  color: var(--red);
+}
+.home blockquote,
+.home aside p {
+  font:
+    clamp(24px, 2.1vw, 34px)/1.24 Georgia,
+    serif;
+  margin: 24px 0;
+}
+.home cite {
+  display: block;
+  margin-top: 16px;
+}
+.home aside a {
+  display: inline-block;
+  color: var(--red);
+  margin-bottom: 46px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.story p {
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.45;
+}
+@media (max-width: 800px) {
+  .author {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 14px 0;
+  }
+  .author p {
+    width: 100%;
+    font-size: 15px;
+  }
+  .author img {
+    width: 36px;
+  }
+  .title {
+    padding: 5% 0;
+  }
+  .mast nav {
+    font-size: clamp(12px, 3.5vw, 18px);
+  }
+  .columns {
+    display: block;
+    margin-top: 26px;
+  }
+  .home section,
+  .home aside {
+    padding: 0;
+    border: 0;
+  }
+  .home aside {
+    margin-top: 36px;
+  }
 }
