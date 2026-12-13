@@ -1,25 +1,282 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the old site background colors across Tailwind upgrades.
-   Light: white
-   Dark: olive-900 (#1D2A10)
-*/
-html {
-  color-scheme: light;
+@font-face {
+  font-family: Display;
+  src: url('/fraunces-latin-300-normal.woff2') format('woff2');
+  font-display: swap;
 }
-
-html.dark {
+body,
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark {
   color-scheme: dark;
 }
-
-html,
-body {
-  background: #ffffff;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 42rem;
+  margin: 0 auto 42px;
+  border-bottom: 1px solid;
+  padding-bottom: 14px;
+  font: 14px monospace;
 }
-
-html.dark,
-html.dark body {
-  background: #1D2A10;
+.byline a:first-child {
+  margin-right: auto;
+}
+.byline a:hover,
+.home nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal main > .container h1:first-child {
+  color: var(--ink);
+}
+.contact {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  font-size: 15px;
+}
+.home h2 {
+  text-wrap: balance;
+}
+.home time {
+  white-space: nowrap;
+}
+.home p a,
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root {
+  --paper: #fcfbf6;
+  --ink: #121210;
+  --signal: #b33718;
+}
+.dark {
+  --paper: #151b19;
+  --ink: #faf6ea;
+}
+.dark {
+  --signal: #ff926b;
+}
+.journal .byline + * h1:first-child,
+.home h1,
+.home h2,
+.more {
+  font:
+    400 clamp(44px, 5.6vw, 90px)/1.06 Display,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.home {
+  isolation: isolate;
+  overflow: clip;
+  text-align: center;
+}
+.home canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.home nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 60px);
+  padding: 22px 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.home nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  text-shadow:
+    0 0 5px var(--paper),
+    0 0 10px var(--paper);
+}
+.home nav img {
+  border-radius: 50%;
+  filter: grayscale(1);
+}
+.home nav,
+.when,
+.open,
+.contact {
+  font: 12px/1.4 monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.home header,
+.home article {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  position: relative;
+}
+.home header {
+  padding-top: 10svh;
+  min-height: max(58svh, 370px);
+}
+.home h1 {
+  font-size: min(11.4vw, 190px);
+  line-height: 1.15;
+  letter-spacing: -0.075em;
+}
+.drift .word {
+  display: inline-block;
+  max-width: 100%;
+}
+.word span {
+  display: inline-block;
+}
+.home header p {
+  font-size: clamp(15px, 1.3vw, 21px);
+  margin-top: 20px;
+  text-wrap: balance;
+}
+.home article {
+  min-height: max(58svh, 440px);
+  padding: 50px 0;
+}
+.home article a {
+  width: min(63vw, 990px);
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.home article h2 {
+  transition: color 0.3s;
+}
+.home article a:hover h2,
+.more a:hover,
+.when span,
+.open {
+  color: var(--signal);
+}
+.home article p {
+  max-width: 49ch;
+  font:
+    clamp(17px, 1.45vw, 22px)/1.6 Georgia,
+    serif;
+  text-wrap: pretty;
+}
+.when span:after {
+  content: ' / ';
+  color: var(--ink);
+}
+.open span {
+  display: inline-block;
+  transition: transform 0.4s;
+  font-size: 20px;
+  vertical-align: middle;
+}
+.home article a:hover .open span {
+  transform: translateX(10px);
+}
+.more,
+.contact {
+  display: flex;
+  justify-content: center;
+  gap: 3vw;
+}
+.more {
+  padding-top: 16svh;
+  font-size: clamp(25px, 4vw, 60px);
+}
+.contact {
+  padding: 60px 0 24svh;
+}
+.home .drift:focus-within,
+.home .drift:focus-within .word span {
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 3;
+}
+.home .drift:focus-within a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 8px;
+  background: var(--paper);
+}
+@media (max-width: 700px) {
+  .home nav {
+    gap: 14px;
+    padding: 16px 30px 16px 0;
+  }
+  .home nav a {
+    gap: 7px;
+  }
+  .home nav img {
+    width: 29px;
+  }
+  .home nav,
+  .when,
+  .open {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .home h1 {
+    font-size: 14vw;
+  }
+  .home header p {
+    max-width: 72vw;
+  }
+  .home article a {
+    width: 78vw;
+    gap: 18px;
+  }
+  .home article h2 {
+    font-size: clamp(36px, 10.5vw, 60px);
+  }
+  .home article p {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .home article {
+    min-height: 55svh;
+  }
+}
+.home h1 {
+  word-spacing: 0.085em;
+}
+.home nav {
+  background: linear-gradient(
+    var(--paper),
+    color-mix(in srgb, var(--paper) 90%, transparent) 58%,
+    transparent
+  );
+}
+.home canvas {
+  mask-image: linear-gradient(transparent, black 12%);
+}
+@media (max-width: 700px) {
+  .home header {
+    min-height: max(54svh, 330px);
+  }
+}
+.drift p,
+.when,
+.open {
+  position: relative;
+  z-index: 3;
+  text-shadow:
+    0 0 2px var(--paper),
+    0 0 4px var(--paper),
+    0 0 8px var(--paper);
 }
