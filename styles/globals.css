@@ -1,25 +1,459 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the old site background colors across Tailwind upgrades.
-   Light: white
-   Dark: olive-900 (#1D2A10)
-*/
-html {
-  color-scheme: light;
+@font-face {
+  font-family: Display;
+  src: url('/anton-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
 }
-
-html.dark {
+body,
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark {
   color-scheme: dark;
 }
-
-html,
-body {
-  background: #ffffff;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 42rem;
+  margin: 0 auto 42px;
+  border-bottom: 1px solid;
+  padding-bottom: 14px;
+  font: 14px monospace;
 }
-
-html.dark,
-html.dark body {
-  background: #1D2A10;
+.byline a:first-child {
+  margin-right: auto;
+}
+.byline a:hover,
+.home a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal main > .container h1:first-child {
+  color: var(--ink);
+}
+.contact {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  font-size: 15px;
+}
+.home h2 {
+  text-wrap: balance;
+}
+.home time {
+  white-space: nowrap;
+}
+.home p a,
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root {
+  --paper: #f6f4e9;
+  --ink: #121210;
+  --signal: #ff572e;
+}
+.dark {
+  --paper: #161613;
+  --ink: #faf6ea;
+}
+.journal .byline + * h1:first-child,
+#index > h2 {
+  font:
+    clamp(42px, 6vw, 90px)/1.08 Display,
+    sans-serif;
+  text-transform: uppercase;
+}
+.desk {
+  --burst: #ff5225;
+  --cream: #fff7dc;
+  background-color: #2135d4;
+  color: var(--cream);
+  background-image: radial-gradient(#ffffff33 0.8px, transparent 1px);
+  background-size: 17px 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  padding: 20px 0;
+  gap: 16px;
+}
+.dark .desk {
+  background-color: #101048;
+  --cream: #e8dfc7;
+}
+.scene {
+  width: min(94vw, 115svh, 1300px);
+  container-type: inline-size;
+  perspective: 1500px;
+}
+.stage {
+  height: 74cqw;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.2, 0.74, 0.18, 1);
+}
+.stage h1 {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font:
+    19.2cqw/1 Display,
+    sans-serif;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateZ(-85px);
+}
+.paper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  color: #121111;
+  box-shadow:
+    0 2px 1px #0007,
+    0 1.3cqw 2cqw #09062155,
+    0 3cqw 4cqw #09062133;
+  transition:
+    transform 0.46s cubic-bezier(0.2, 0.94, 0.3, 1.3),
+    box-shadow 0.4s;
+}
+.home .paper:hover {
+  text-decoration: none;
+}
+.stage .paper:focus-visible {
+  outline: 5px solid white;
+  outline-offset: 5px;
+}
+.paper strong {
+  font:
+    5.6cqw/1 Display,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.portrait,
+.quotes {
+  top: 23%;
+  width: 33%;
+  height: 56%;
+  padding: 2cqw;
+}
+.portrait {
+  left: 6%;
+  background: var(--burst);
+  transform: translateZ(2px) rotate(-14deg);
+  gap: 1.5cqw;
+}
+.portrait img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.6) brightness(1.2);
+}
+.quotes {
+  right: 6%;
+  background: #eaff49;
+  transform: translateZ(2px) rotate(13deg);
+  align-items: flex-end;
+}
+.quotes strong {
+  font-size: 4.9cqw;
+}
+.quotes blockquote {
+  margin: 2cqw 0 1.5cqw;
+  width: 71%;
+  font:
+    bold 3.1cqw/0.99 Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.quotes cite {
+  font: 1.4cqw monospace;
+  text-transform: uppercase;
+}
+.cover,
+.under {
+  top: 22%;
+  left: 31.5%;
+  width: 37%;
+  height: 69%;
+  padding: 2.1cqw;
+}
+.under {
+  background: #fb96cf;
+  transform: translate3d(-5%, 2%, 4px) rotate(-10deg);
+}
+.second {
+  background: #79ddff;
+  transform: translate3d(4%, 2%, 14px) rotate(8deg);
+}
+.cover {
+  background: var(--cream);
+  transform: translateZ(45px) rotate(-3deg);
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  justify-content: space-between;
+}
+.edition,
+.read,
+.controls,
+#index time {
+  font: bold 1.18cqw/1.2 monospace;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.edition {
+  border-bottom: 2px solid;
+  padding-bottom: 0.9cqw;
+}
+.print {
+  width: 100%;
+  height: 32%;
+  overflow: visible;
+}
+.cover h2 {
+  font:
+    7.1cqw/1 Display,
+    sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.cover h2.medium {
+  font-size: 4.9cqw;
+}
+.cover h2.long {
+  font-size: 4cqw;
+}
+.read {
+  border-top: 2px solid;
+  padding-top: 0.5cqw;
+}
+.read span {
+  font: bold 3cqw/1 monospace;
+}
+.controls {
+  width: min(88%, 900px);
+  font-size: 15px;
+}
+.controls div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 27px;
+  cursor: pointer;
+}
+.controls button:hover {
+  color: #141415;
+  background: var(--cream);
+}
+#index,
+.contact {
+  width: min(90%, 900px);
+  margin: auto;
+}
+#index {
+  padding-top: 64px;
+}
+#index > a {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  align-items: center;
+  border-bottom: 1px solid;
+  padding: 22px 0;
+}
+#index > h2 {
+  border-bottom: 4px solid;
+  padding-bottom: 14px;
+}
+#index time {
+  font-size: 14px;
+}
+#index a h2 {
+  font:
+    bold clamp(24px, 3vw, 40px)/1.12 Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+#index p {
+  margin-top: 40px;
+}
+@media (hover: hover) {
+  .portrait:hover {
+    transform: translate3d(-4%, -4%, 55px) rotate(-8deg);
+  }
+  .quotes:hover {
+    transform: translate3d(4%, -4%, 55px) rotate(7deg);
+  }
+  .cover:hover {
+    transform: translateZ(72px) rotate(-1deg) rotateX(-4deg);
+  }
+}
+@media (max-width: 700px) {
+  .desk {
+    padding-top: 44px;
+    gap: 28px;
+  }
+  .scene {
+    width: min(97vw, 58svh);
+    min-width: 310px;
+    perspective: 1050px;
+  }
+  .stage {
+    height: 147cqw;
+  }
+  .stage h1 {
+    top: 0;
+    font-size: 18cqw;
+    transform: translateZ(-25px);
+  }
+  .portrait,
+  .quotes {
+    top: 16%;
+    width: 43%;
+    height: 42%;
+    padding: 3cqw;
+  }
+  .portrait {
+    left: 5%;
+    transform: rotate(-12deg);
+  }
+  .portrait strong {
+    font-size: 8.5cqw;
+  }
+  .quotes {
+    right: 5%;
+    transform: rotate(11deg);
+  }
+  .quotes strong {
+    font-size: 7cqw;
+  }
+  .quotes blockquote {
+    width: 100%;
+    font-size: 5cqw;
+  }
+  .cover,
+  .under {
+    top: 33%;
+    left: 16%;
+    width: 68%;
+    height: 60%;
+    padding: 4cqw;
+  }
+  .edition,
+  .read {
+    font-size: 2.35cqw;
+  }
+  .read span {
+    font-size: 6cqw;
+  }
+  .cover h2 {
+    font-size: 12.3cqw;
+  }
+  .cover h2.medium {
+    font-size: 8.9cqw;
+  }
+  .cover h2.long {
+    font-size: 7.1cqw;
+  }
+  .controls {
+    font-size: 12px;
+    width: 94%;
+  }
+  .controls div {
+    gap: 9px;
+  }
+  .controls button {
+    width: 42px;
+    height: 42px;
+  }
+  #index > a {
+    display: block;
+  }
+  #index time {
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage .paper {
+    transition: none;
+  }
+  .stage {
+    transform: none !important;
+  }
+}
+.stage {
+  pointer-events: none;
+}
+.stage a[href] {
+  pointer-events: auto;
+}
+@media (max-width: 700px) {
+  .portrait img {
+    height: 13cqw;
+    object-fit: cover;
+    object-position: 50% 47%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    --from: 75%;
+    --spin: 25deg;
+  }
+  .quotes {
+    --from: -75%;
+    --spin: -25deg;
+  }
+  .portrait,
+  .quotes {
+    animation: deal 0.85s cubic-bezier(0.2, 0.78, 0.23, 1);
+  }
+  .cover[href] {
+    animation: land 0.78s cubic-bezier(0.19, 0.8, 0.23, 1);
+  }
+  @keyframes deal {
+    from {
+      translate: var(--from) 12% -140px;
+      rotate: var(--spin);
+    }
+    65% {
+      translate: 0 -6% 30px;
+      rotate: 0deg;
+    }
+    to {
+      translate: 0 0 0;
+      rotate: 0deg;
+    }
+  }
+  @keyframes land {
+    from {
+      translate: 9% -14% 230px;
+      rotate: 13deg;
+    }
+    70% {
+      translate: -2% 2% -12px;
+      rotate: -2deg;
+    }
+    to {
+      translate: 0 0 0;
+      rotate: 0deg;
+    }
+  }
 }
