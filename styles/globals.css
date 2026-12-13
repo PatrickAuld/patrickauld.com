@@ -1,25 +1,205 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the old site background colors across Tailwind upgrades.
-   Light: white
-   Dark: olive-900 (#1D2A10)
-*/
-html {
-  color-scheme: light;
+@font-face {
+  font-family: Display;
+  src: url('/anton-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
 }
-
-html.dark {
+body,
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark {
   color-scheme: dark;
 }
-
-html,
-body {
-  background: #ffffff;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 42rem;
+  margin: 0 auto 42px;
+  border-bottom: 1px solid;
+  padding-bottom: 14px;
+  font: 14px monospace;
 }
-
-html.dark,
-html.dark body {
-  background: #1D2A10;
+.byline a:first-child {
+  margin-right: auto;
+}
+.byline a:hover,
+.home a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal main > .container h1:first-child {
+  color: var(--ink);
+}
+.contact {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  font-size: 15px;
+}
+.home h2 {
+  text-wrap: balance;
+}
+.home time {
+  white-space: nowrap;
+}
+.home p a,
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root {
+  --paper: #f6f4e9;
+  --ink: #121210;
+  --signal: #ff572e;
+}
+.dark {
+  --paper: #161613;
+  --ink: #faf6ea;
+}
+.poster {
+  background: var(--signal);
+  color: #100f0d;
+}
+.print,
+.poster nav,
+.home section,
+.contact {
+  width: min(90%, 1240px);
+  margin: auto;
+}
+.print {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: 0 0 0 53%;
+  mix-blend-mode: multiply;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.65) brightness(1.23);
+}
+.photo:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#0009 0.7px, transparent 1px) 0 0/3px 3px;
+}
+.home h1,
+.entry h2,
+.journal .byline + * h1:first-child {
+  font:
+    400 15.6cqw/0.98 Display,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.home h1 {
+  padding: 3.5cqw 0 2cqw;
+}
+.home h1 svg {
+  display: inline-block;
+  width: 10cqw;
+  margin-left: 2cqw;
+  vertical-align: middle;
+}
+.print p {
+  width: 52%;
+  font-size: clamp(16px, 1.65cqw, 21px);
+  font-weight: 600;
+  padding-bottom: 2.8cqw;
+}
+.poster nav,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: bold clamp(13px, 1.25vw, 18px) monospace;
+  text-transform: uppercase;
+}
+.poster nav {
+  border-top: 3px solid;
+  gap: 10px;
+}
+.poster nav a {
+  padding: 18px 0;
+}
+.bar {
+  padding: 34px 0 12px;
+  border-bottom: 4px solid;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 20% 1fr auto;
+  gap: 1rem;
+  border-bottom: 1px solid;
+  padding: 24px 0;
+}
+.entry time {
+  font: 15px monospace;
+  padding-top: 7px;
+}
+.entry h2,
+.journal .byline + * h1:first-child {
+  font-size: clamp(30px, 3.6vw, 56px);
+  line-height: 1.1;
+}
+.entry p {
+  max-width: 60ch;
+  margin-top: 12px;
+  font-size: 18px;
+}
+.entry svg {
+  width: 34px;
+}
+.home .entry:hover {
+  text-decoration: none;
+}
+.entry:hover h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 5px;
+}
+@media (max-width: 760px) {
+  .print {
+    padding-top: 44px;
+  }
+  .photo {
+    top: 44px;
+    height: 35cqw;
+  }
+  .print p {
+    width: 100%;
+    padding: 14px 0;
+    max-width: 38ch;
+  }
+  .poster nav {
+    font-size: clamp(10px, 2.9vw, 15px);
+  }
+  .entry {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .entry time {
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .entry svg {
+    width: 24px;
+  }
+  .entry p {
+    font-size: 16px;
+  }
 }
