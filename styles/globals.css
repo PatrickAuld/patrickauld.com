@@ -1,25 +1,245 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Preserve the old site background colors across Tailwind upgrades.
-   Light: white
-   Dark: olive-900 (#1D2A10)
-*/
-html {
-  color-scheme: light;
+@font-face {
+  font-family: Display;
+  src: url('/space-grotesk-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
 }
-
-html.dark {
+body,
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark {
   color-scheme: dark;
 }
-
-html,
-body {
-  background: #ffffff;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 42rem;
+  margin: 0 auto 42px;
+  border-bottom: 1px solid;
+  padding-bottom: 14px;
+  font: 14px monospace;
 }
-
-html.dark,
-html.dark body {
-  background: #1D2A10;
+.byline a:first-child {
+  margin-right: auto;
+}
+.byline a:hover,
+.home a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal main > .container h1:first-child {
+  color: var(--ink);
+}
+.contact {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  font-size: 15px;
+}
+.home h2 {
+  text-wrap: balance;
+}
+.home time {
+  white-space: nowrap;
+}
+.home p a,
+.contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root {
+  --paper: #f1edff;
+  --ink: #24153f;
+  --violet: #6533bc;
+}
+.dark {
+  --paper: #151023;
+  --ink: #f2eaff;
+  --violet: #c1a0ff;
+}
+.home,
+.byline,
+.journal .byline + * h1:first-child {
+  font-family: Display, sans-serif;
+}
+.home {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+}
+.identity {
+  background: radial-gradient(ellipse at 50% 35%, #442376, #180e34 64%);
+  color: #efeaff;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 4%;
+}
+.dial {
+  position: relative;
+  width: min(34vw, 50vh, 520px);
+  aspect-ratio: 1;
+  color: #e5fc7e;
+  cursor: pointer;
+  border-radius: 50%;
+  margin-bottom: 4vh;
+}
+.dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  animation: revolve 100s linear infinite;
+}
+.dial ellipse {
+  transition:
+    rx 0.8s,
+    ry 0.8s,
+    cx 0.8s;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dial img {
+  width: 25%;
+  position: absolute;
+  inset: 37.5%;
+  border-radius: 50%;
+  border: 2px solid;
+  filter: grayscale(1);
+}
+.identity h1 {
+  font-size: clamp(34px, 4.6vw, 78px);
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+.identity p {
+  max-width: 27ch;
+  color: #cdbfe8;
+  font-size: 18px;
+  margin: 14px auto 28px;
+  text-wrap: balance;
+}
+.identity nav {
+  display: flex;
+  gap: 18px;
+  color: #e5fc7e;
+}
+.identity nav a {
+  border-bottom: 1px solid;
+  padding-bottom: 5px;
+}
+.home section,
+.contact {
+  margin: 0 auto;
+  width: 80%;
+  max-width: 800px;
+  grid-column: 2;
+}
+.home section {
+  padding: 64px 0 18px;
+}
+.channel,
+.transmission time {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--violet);
+  font: 14px monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.channel {
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  padding-bottom: 16px;
+}
+.transmission {
+  display: block;
+  padding: 26px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--violet) 28%, transparent);
+}
+.transmission:first-of-type {
+  padding: 44px 0;
+}
+.transmission b {
+  background: var(--violet);
+  color: var(--paper);
+  padding: 4px 8px;
+}
+.transmission h2,
+.journal .byline + * h1:first-child {
+  font-size: clamp(26px, 2.5vw, 46px);
+  letter-spacing: -0.055em;
+  line-height: 1.07;
+  margin-top: 10px;
+}
+.transmission:first-of-type h2,
+.journal .byline + * h1:first-child {
+  font-size: clamp(44px, 5.4vw, 96px);
+}
+.transmission p {
+  margin-top: 20px;
+  font-size: clamp(17px, 1.45vw, 23px);
+  line-height: 1.55;
+}
+.home .transmission:hover {
+  text-decoration: none;
+  color: var(--violet);
+}
+.home section > a:last-child {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 22px;
+}
+@media (max-width: 780px), (max-height: 550px) {
+  .home {
+    display: block;
+  }
+  .identity {
+    position: relative;
+    height: auto;
+    padding: 32px 4%;
+  }
+  .dial {
+    width: min(55vw, 260px);
+    margin-bottom: 18px;
+  }
+  .identity p {
+    font-size: 16px;
+    margin: 10px auto 18px;
+  }
+  .home section,
+  .contact {
+    width: 88%;
+  }
+  .home section {
+    padding-top: 32px;
+  }
+  .transmission:first-of-type {
+    padding: 26px 0;
+  }
+  .channel,
+  .transmission time {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial svg {
+    animation: none;
+  }
+  .dial ellipse {
+    transition: none;
+  }
 }
